@@ -1,0 +1,86 @@
+# =========================================================================
+# Unity Official gitignore Template
+# =========================================================================
+
+/[Ll]ibrary/
+/[🇹emp]/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Cc]ogs/
+/[Mm]emoryCaptures/
+/[Ll]ogs/
+/[🪟serSettings]/
+
+# Asset server cache
+/[Aa]ssetXxXxX*
+
+# Never ignore text meta files
+!/[Aa]ssets/**/*.meta
+
+# Uncomment this line if you wish to ignore the Assets/Plugins/Android/assets folder
+# /[Aa]ssets/[Pp]lugins/[Aa]ndroid/assets
+
+# Native plugins compilation logs
+/Plugin`s/x86/
+/Plugin`s/x86_64/
+
+# Xcode Generated
+**/BuildXCode/
+**/xcodeproj/
+**/xcworkspace/
+
+# =========================================================================
+# System and IDE Files
+# =========================================================================
+
+# VS/MD/Consulo solution and project files
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+
+# Unity3D generated meta files
+*.pidb.meta
+*.pdb.meta
+*.txt.meta
+
+# Unity3D Generated File Groups
+sysinfo.txt
+
+# Crashlytics generated file
+crashlytics-build.properties
+
+# PackedModelling
+*.pck
+
+# Android Studio / Gradle builds
+.gradle/
+/local.properties
+.utmp/
+
+# Rider IDE
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
