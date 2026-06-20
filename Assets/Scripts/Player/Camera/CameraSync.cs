@@ -5,10 +5,8 @@ public class CameraSync : MonoBehaviour {
 
     public float offsetY = 2f;
 
-    void Update() {
+    void LateUpdate() {
         Vector3 playerPos = player.position;
-        Vector3 selfRot = transform.eulerAngles;
         transform.position = new Vector3(playerPos.x, playerPos.y + offsetY, playerPos.z);
-        player.rotation = Quaternion.Euler(0f, selfRot.y, 0f);
     }    
 }

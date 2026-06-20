@@ -5,13 +5,21 @@ public class Movement : MonoBehaviour {
 
     private Rigidbody rb;
 
+    private float horizontal;
+    private float vertical;
+
     void Start() {
         rb = GetComponent<Rigidbody>();
     }
 
     void Update() {
-        float horizontal = Input.GetAxis("Horizontal");
-        float vertical = Input.GetAxis("Vertical");
+        horizontal = Input.GetAxis("Horizontal");
+        vertical = Input.GetAxis("Vertical");
+    }
+
+    void FixedUpdate() {
+        float cameraY = Camera.main.transform.eulerAngles.y;
+        rb.MoveRotation(Quaternion.Euler(0f, cameraY, 0f));
 
         Vector3 direction = transform.forward * vertical + transform.right * horizontal;
 

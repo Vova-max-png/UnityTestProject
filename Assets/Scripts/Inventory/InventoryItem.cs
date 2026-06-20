@@ -30,6 +30,7 @@ public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnDrag(PointerEventData eventData) {
         Debug.Log($"Dragging the object. Delta: {eventData.delta}");
+        UpdateImagePosition(eventData.position);
     }
 
     public void OnEndDrag(PointerEventData eventData) {
