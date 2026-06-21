@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class Inventory : MonoBehaviour {
     public int rows = 8;
@@ -9,15 +11,14 @@ public class Inventory : MonoBehaviour {
     public GameObject longUsage;
     public GameObject slotPrefab;
 
-    // private InventorySlot[] slots;
+    private List<InventorySlot> slots = new List<InventorySlot>();
     private CanvasGroup canvasGroup;
     
-    private InventoryItemSO heldItem;
+    private InventoryItem heldItem;
 
     void Start() {
         canvasGroup = GetComponent<CanvasGroup>();
         canvasGroup.alpha = 0f;
-        // slots = GetComponentsInChildren<InventorySlot>();
 
         InitLongUsage();
     }
@@ -34,6 +35,7 @@ public class Inventory : MonoBehaviour {
                 InventorySlot iSlot = slot.GetComponent<InventorySlot>();
                 iSlot.posCol = c;
                 iSlot.posRow = r;
+                slots.Add(iSlot);
             }
         }
     }
@@ -51,13 +53,31 @@ public class Inventory : MonoBehaviour {
         
     }
 
-    public void StartHolding(InventoryItemSO itemSO) {
-        Debug.Log($"Started holding {itemSO}");
-        heldItem = itemSO;
+    public void StartHolding(InventoryItem item) {
+        Debug.Log($"Started holding {item}");
+        heldItem = item;
     }
 
-    public void StopHolding() {
-        Debug.Log($"Stopped holding {heldItem}");
+    public Vector2 StopHolding(Vector2 mousePos) {
+        Debug.Log($"Stopped holding {heldItem} in point {mousePos}");
+
+        Vector2 checkPos = mousePos + Vector2.down;
+        InventorySlot nearestSlot = null;
+
+        foreach(InventorySlot slot in slots) {
+            if(nearestSlot == null) {
+                nearestSlot = slot;
+                continue;
+            }
+
+            if((checkPos - slot.GetPosition()).sqrMagnitude < (checkPos - nearestSlot.GetPosition()).sqrMagnitude)
+                nearestSlot = slot;
+        }
+
+        Debug.Log($"Nearest: {nearestSlot.posCol}:{nearestSlot.posRow}");
+
         heldItem = null;
+
+        return nearestSlot.GetPosition();
     }
 }

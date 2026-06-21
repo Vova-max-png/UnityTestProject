@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Flahlight
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItem
   itemName: Flashlight
-  imagePrefab: {fileID: 0}
+  imagePrefab: {fileID: 2202758887935414424, guid: 99bea30240d0f0a4f8ddd96866d28e32, type: 3}
   weight: 2
   stackSize: 1
   width: 1
