@@ -5,11 +5,13 @@ using UnityEngine.EventSystems;
 public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler {
     public InventoryItemSO itemSO;
 
+    public Inventory inventory;
+
+    public Vector2Int gridPos;
+
     private GameObject instantiatedImage;
     private RectTransform instantiatedRectTransform;
     private Canvas mainCanvas;
-
-    public Inventory inventory;
 
     private bool droppedItem = true;
 
@@ -29,15 +31,21 @@ public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     }
 
     public void OnBeginDrag(PointerEventData eventData) {
-        Debug.Log("Started dragging. Destorying the object");
+        Debug.Log("Started dragging");
 
-        if(!droppedItem) return;
+        InventoryItem iItem;
+
+        if(!droppedItem) {
+            iItem = GetComponent<InventoryItem>();
+            inventory.StartHolding(iItem);
+            return;
+        }
 
         instantiatedImage = Instantiate(itemSO.imagePrefab, mainCanvas.transform);
 
         instantiatedRectTransform = instantiatedImage.GetComponent<RectTransform>();
 
-        InventoryItem iItem = instantiatedImage.GetComponent<InventoryItem>();
+        iItem = instantiatedImage.GetComponent<InventoryItem>();
         iItem.inventory = inventory;
 
         iItem.droppedItem = false;
@@ -55,8 +63,15 @@ public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public void OnEndDrag(PointerEventData eventData) {
         Debug.Log("Stopped dragging");
 
-        Vector2 pos = inventory.StopHolding(eventData.position);
-        pos.y -= 18.5f;
+        inventory.StopHolding(eventData.position);
+    }
+
+    public void SetPosition(Vector2 pos, float yOffset) {
+        pos.y -= yOffset;
         UpdateImagePosition(pos);
+    }
+
+    public Vector2 GetPosition() {
+        return GetComponent<RectTransform>().position;
     }
 }

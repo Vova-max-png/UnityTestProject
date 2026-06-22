@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
@@ -15,12 +16,17 @@ public class Inventory : MonoBehaviour {
     private CanvasGroup canvasGroup;
     
     private InventoryItem heldItem;
+    private Vector2 lastDragPos;
+
+    private Color cellColor;
 
     void Start() {
         canvasGroup = GetComponent<CanvasGroup>();
         canvasGroup.alpha = 0f;
 
         InitLongUsage();
+
+        cellColor = slots[0].GetComponent<Image>().color;
     }
 
     void Update() {
@@ -56,9 +62,13 @@ public class Inventory : MonoBehaviour {
     public void StartHolding(InventoryItem item) {
         Debug.Log($"Started holding {item}");
         heldItem = item;
+
+        Vector2 itemSize = new Vector2(heldItem.itemSO.weight, heldItem.itemSO.height);
+        this.MarkOccupied(heldItem.gridPos, itemSize, false);
+        lastDragPos = heldItem.GetPosition();
     }
 
-    public Vector2 StopHolding(Vector2 mousePos) {
+    public void StopHolding(Vector2 mousePos) {
         Debug.Log($"Stopped holding {heldItem} in point {mousePos}");
 
         Vector2 checkPos = mousePos + Vector2.down;
@@ -76,8 +86,58 @@ public class Inventory : MonoBehaviour {
 
         Debug.Log($"Nearest: {nearestSlot.posCol}:{nearestSlot.posRow}");
 
-        heldItem = null;
+        Vector2Int nearestPos = new Vector2Int(nearestSlot.posCol, nearestSlot.posRow);
+        Vector2 nearestSize = new Vector2(heldItem.itemSO.weight, heldItem.itemSO.height);
 
-        return nearestSlot.GetPosition();
+        if(this.IsOccupied(nearestPos, nearestSize)) {
+            Debug.Log("Already occupied. Returning to the last pos");
+            heldItem.SetPosition(lastDragPos, 0f);
+
+            Vector2 itemSize = new Vector2(heldItem.itemSO.weight, heldItem.itemSO.height);
+            this.MarkOccupied(heldItem.gridPos, itemSize, true);
+            return;
+        }
+
+        this.MarkOccupied(nearestPos, nearestSize, true);
+
+        heldItem.SetPosition(nearestSlot.GetPosition(), 18.5f);
+        heldItem.gridPos = nearestPos;
+
+        heldItem = null;
+    }
+
+    private void MarkOccupied(Vector2Int pos, Vector2 size, bool occupied) {
+        for(int y = pos.y; y < pos.y + size.y; y++) {
+            Vector2Int slotPos = new Vector2Int(pos.x, y);
+            InventorySlot slot = this.FindSlot(slotPos);
+
+            if(slot == null) {
+                Debug.Log("FindSlot method returned null!!!");
+                continue;
+            }
+
+            slot.occupied = occupied;
+            slot.GetComponent<Image>().color =  occupied ? new Color(1f, 0f, 0f, 1f) : cellColor;
+            Debug.Log($"Marking occupied: {pos.x}:{y}");
+        }
+    }
+
+    private InventorySlot FindSlot(Vector2Int pos) {
+        foreach(InventorySlot slot in slots) {
+            if(slot.posCol == pos.x && slot.posRow == pos.y)
+                return slot;
+        }
+
+        return null;
+    }
+
+    private bool IsOccupied(Vector2Int pos, Vector2 size) {
+        for(int y = pos.y; y < pos.y + size.y; y++) {
+            Vector2Int slotPos = new Vector2Int(pos.x, y);
+            InventorySlot slot = this.FindSlot(slotPos);
+
+            if(slot.occupied) return true;
+        }
+        return false;
     }
 }
