@@ -8,12 +8,12 @@ public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public Inventory inventory;
 
     public Vector2Int gridPos;
+    public bool droppedItem = true;
 
-    private GameObject instantiatedImage;
-    private RectTransform instantiatedRectTransform;
+    public GameObject instantiatedImage;
+    public RectTransform instantiatedRectTransform;
+
     private Canvas mainCanvas;
-
-    private bool droppedItem = true;
 
     void Awake() {
         inventory = GetComponentInParent<Inventory>();
@@ -47,6 +47,8 @@ public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
         iItem = instantiatedImage.GetComponent<InventoryItem>();
         iItem.inventory = inventory;
+        iItem.instantiatedImage = instantiatedImage;
+        iItem.instantiatedRectTransform = instantiatedRectTransform;
 
         iItem.droppedItem = false;
 

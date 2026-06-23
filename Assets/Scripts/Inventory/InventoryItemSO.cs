@@ -4,6 +4,7 @@ using UnityEngine;
 public class InventoryItemSO : ScriptableObject {
     public string itemName;
     public GameObject imagePrefab;
+    public GameObject objectPrefab;
     public float weight;
     public float stackSize;
     public int width;

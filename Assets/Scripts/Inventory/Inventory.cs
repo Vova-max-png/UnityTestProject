@@ -12,6 +12,8 @@ public class Inventory : MonoBehaviour {
     public GameObject longUsage;
     public GameObject slotPrefab;
 
+    [SerializeField] private Transform player;
+
     private List<InventorySlot> slots = new List<InventorySlot>();
     private CanvasGroup canvasGroup;
     
@@ -87,6 +89,14 @@ public class Inventory : MonoBehaviour {
         Debug.Log($"Nearest: {nearestSlot.posCol}:{nearestSlot.posRow}");
 
         Vector2Int nearestPos = new Vector2Int(nearestSlot.posCol, nearestSlot.posRow);
+        float sqrDistance = (checkPos - nearestSlot.GetPosition()).sqrMagnitude;
+        if(sqrDistance > Mathf.Pow(40f, 2f)) {
+            Debug.Log($"Too far away from the nearest slot. Dropping and destroying the item: {sqrDistance}");
+            this.DropItem();
+            Destroy(heldItem.instantiatedImage);
+            Destroy(heldItem);
+            return;
+        }
         Vector2 nearestSize = new Vector2(heldItem.itemSO.weight, heldItem.itemSO.height);
 
         if(this.IsOccupied(nearestPos, nearestSize)) {
@@ -139,5 +149,10 @@ public class Inventory : MonoBehaviour {
             if(slot.occupied) return true;
         }
         return false;
+    }
+
+    private void DropItem() {
+        this.heldItem.droppedItem = true;
+        Instantiate(heldItem.itemSO.objectPrefab, player.position + Vector3.forward, Quaternion.identity);
     }
 }
