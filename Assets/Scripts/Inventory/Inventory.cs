@@ -55,6 +55,13 @@ public class Inventory : MonoBehaviour {
         canvasGroup.alpha = isVisible ? 0f : 1f;
 
         if(isVisible) cameraScript.HideCursor(); else cameraScript.ShowCursor();
+
+        foreach(InventorySlot slot in slots) {
+            InventoryItem slotItem = slot.CurrentItem();
+            if(slotItem == null) continue;
+
+            slotItem.instantiatedImage.GetComponent<Image>().enabled = !isVisible;
+        }
     }
 
     private void HandleHeldItem() {
@@ -110,7 +117,7 @@ public class Inventory : MonoBehaviour {
 
         this.MarkOccupied(nearestPos, nearestSize, true);
 
-        heldItem.SetPosition(nearestSlot.GetPosition(), 18.5f);
+        heldItem.SetPosition(nearestSlot.GetPosition(), 19f * (heldItem.itemSO.height - 1));
         heldItem.gridPos = nearestPos;
 
         heldItem = null;
@@ -126,7 +133,8 @@ public class Inventory : MonoBehaviour {
                 continue;
             }
 
-            slot.occupied = occupied;
+            // slot.occupied = occupied;
+            if(occupied) slot.StoreItem(heldItem); else slot.Clear();
             slot.GetComponent<Image>().color =  occupied ? new Color(1f, 0f, 0f, 1f) : cellColor;
             Debug.Log($"Marking occupied: {pos.x}:{y}");
         }
@@ -153,6 +161,10 @@ public class Inventory : MonoBehaviour {
 
     private void DropItem() {
         this.heldItem.droppedItem = true;
-        Instantiate(heldItem.itemSO.objectPrefab, player.position + Vector3.forward, Quaternion.identity);
+        Instantiate(heldItem.itemSO.objectPrefab, player.position + player.forward * 1.5f, Quaternion.identity);
+    }
+
+    private InventoryItem[] FindNearestGroundItems() {
+        return null;
     }
 }

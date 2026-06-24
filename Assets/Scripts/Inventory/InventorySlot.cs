@@ -24,11 +24,20 @@ public class InventorySlot : MonoBehaviour {
     occupied = true;
   }
 
+  public void Clear() {
+    currentItem = null;
+    occupied = false;
+  }
+
   public bool IsOccupied() {
     return currentItem == null ? false : true;
   }
 
   public Vector2 GetPosition() {
     return GetComponent<RectTransform>().position;
+  }
+
+  public InventoryItem CurrentItem() {
+    return currentItem;
   }
 }
